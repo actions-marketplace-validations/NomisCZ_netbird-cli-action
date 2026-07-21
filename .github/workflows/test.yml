@@ -20,7 +20,7 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Validate action metadata
         run: |
@@ -39,7 +39,7 @@ jobs:
     # Needs secrets — skip automatically if setup-key is missing (e.g. forks).
     if: ${{ vars.SKIP_NETBIRD_CONNECT != 'true' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Require setup key
         env:
