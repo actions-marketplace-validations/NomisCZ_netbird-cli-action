@@ -34,7 +34,7 @@ Minimal (no DNS wait):
 | `setup-key` | yes | — | Ephemeral, reusable setup key. Store as a **secret**. |
 | `management-url` | no | `https://api.netbird.io:443` | Self-hosted management URL, or the cloud default. |
 | `hostname` | no | `gh-runner-<repo>` | Peer name shown in the dashboard. |
-| `version` | no | `latest` | NetBird client version (e.g. `0.73.2`). |
+| `version` | no | `latest` | Release for the [official installer](https://docs.netbird.io/get-started/install/linux) (`NETBIRD_RELEASE`, e.g. `0.73.2`). |
 | `preshared-key` | no | `''` | WireGuard PSK, if your peers require one. |
 | `allow-ssh` | no | `false` | Enable NetBird SSH access to the runner. |
 | `wait-for-dns` | no | `false` | Wait until the local NetBird DNS resolver is ready. |

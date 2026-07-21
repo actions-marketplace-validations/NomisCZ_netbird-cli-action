@@ -19,8 +19,8 @@ inputs:
     default: ''
   version:
     description: >-
-      NetBird client version to install. Defaults to "latest". Pin a version
-      (e.g. 0.73.2) to match your fleet.
+      NetBird release for the official installer (NETBIRD_RELEASE). Defaults to
+      "latest". Pin e.g. "0.73.2" to match your fleet.
     required: false
     default: 'latest'
   preshared-key:
@@ -49,7 +49,7 @@ inputs:
     default: ''
   github-token:
     description: >-
-      Token used to resolve "latest" via the GitHub API (avoids rate limits).
+      Passed to the official installer as GITHUB_TOKEN (avoids API rate limits).
       Defaults to the workflow token.
     required: false
     default: ${{ github.token }}
