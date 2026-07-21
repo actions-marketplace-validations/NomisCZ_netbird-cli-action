@@ -1,0 +1,65 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      wait-for-dns:
+        description: 'Wait for local NetBird DNS'
+        required: false
+        default: true
+        type: boolean
+      dns-check-host:
+        description: 'Hostname that must resolve (optional)'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate action metadata
+        run: |
+          set -euo pipefail
+          test -f action.yml
+          test -x scripts/install.sh
+          test -x scripts/connect.sh
+          test -x scripts/wait-for-dns.sh
+          bash -n scripts/install.sh
+          bash -n scripts/connect.sh
+          bash -n scripts/wait-for-dns.sh
+          echo "Scripts OK"
+
+  connect:
+    runs-on: ubuntu-latest
+    # Needs secrets — skip automatically if setup-key is missing (e.g. forks).
+    if: ${{ vars.SKIP_NETBIRD_CONNECT != 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require setup key
+        env:
+          KEY: ${{ secrets.NETBIRD_SETUP_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Set repository secret NETBIRD_SETUP_KEY (and optionally NETBIRD_MANAGEMENT_URL)"
+            exit 1
+          fi
+
+      - name: NetBird Connect
+        uses: ./
+        with:
+          setup-key: ${{ secrets.NETBIRD_SETUP_KEY }}
+          management-url: ${{ secrets.NETBIRD_MANAGEMENT_URL }}
+          hostname: act-test-${{ github.run_id }}
+          wait-for-dns: 'true'
+          dns-timeout: '90'
+          dns-check-host: ${{ inputs.dns-check-host || '' }}
+
+      - name: Show NetBird status
+        if: always()
+        run: sudo netbird status || true

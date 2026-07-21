@@ -1,0 +1,5 @@
+*.tar.gz
+actionlint
+.DS_Store
+.secrets
+.actrc

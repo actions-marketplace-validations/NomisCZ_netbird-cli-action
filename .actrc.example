@@ -1,0 +1,9 @@
+# Default flags for nektos/act in this repo.
+# Copy to .actrc if you want them applied automatically:
+#   cp .actrc.example .actrc
+#
+# On Apple Silicon prefer linux/amd64 for the act runner image.
+# NetBird (connect job) needs privileges — pass --privileged on the CLI.
+-P ubuntu-latest=catthehacker/ubuntu:act-latest
+--container-architecture linux/amd64
+--secret-file .secrets

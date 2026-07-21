@@ -1,0 +1,90 @@
+name: 'NetBird Connect'
+description: 'Connect your GitHub Actions workflow to your NetBird network as an ephemeral peer'
+author: 'NomisCZ'
+branding:
+  icon: 'share-2'
+  color: 'orange'
+
+inputs:
+  setup-key:
+    description: 'Ephemeral, reusable NetBird setup key'
+    required: true
+  management-url:
+    description: 'NetBird management URL (cloud or self-hosted)'
+    required: false
+    default: 'https://api.netbird.io:443'
+  hostname:
+    description: 'Peer name shown in the NetBird dashboard'
+    required: false
+    default: ''
+  version:
+    description: >-
+      NetBird client version to install. Defaults to "latest". Pin a version
+      (e.g. 0.73.2) to match your fleet.
+    required: false
+    default: 'latest'
+  preshared-key:
+    description: 'WireGuard preshared key, if your peers require one'
+    required: false
+    default: ''
+  allow-ssh:
+    description: 'Enable NetBird SSH access to the runner (default false)'
+    required: false
+    default: 'false'
+  wait-for-dns:
+    description: >-
+      Wait until the local NetBird DNS resolver is ready before finishing.
+      Enable when subsequent steps resolve private hostnames via NetBird DNS.
+    required: false
+    default: 'false'
+  dns-timeout:
+    description: 'Max seconds to wait for local DNS when wait-for-dns is true'
+    required: false
+    default: '60'
+  dns-check-host:
+    description: >-
+      Optional hostname to resolve when wait-for-dns is true. If empty, only
+      checks that the local DNS resolver answers queries.
+    required: false
+    default: ''
+  github-token:
+    description: >-
+      Token used to resolve "latest" via the GitHub API (avoids rate limits).
+      Defaults to the workflow token.
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Check runner OS
+      if: ${{ runner.os != 'Linux' }}
+      shell: bash
+      run: |
+        echo "::error::This action supports Linux runners only"
+        exit 1
+
+    - name: Install
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        NB_VERSION: ${{ inputs.version }}
+      run: bash "${{ github.action_path }}/scripts/install.sh"
+
+    - name: Connect
+      shell: bash
+      env:
+        NB_SETUP_KEY: ${{ inputs.setup-key }}
+        NB_MANAGEMENT_URL: ${{ inputs.management-url }}
+        NB_HOSTNAME: ${{ inputs.hostname }}
+        NB_PRESHARED_KEY: ${{ inputs.preshared-key }}
+        ALLOW_SSH: ${{ inputs.allow-ssh }}
+      run: bash "${{ github.action_path }}/scripts/connect.sh"
+
+    - name: Wait for local DNS
+      if: ${{ inputs.wait-for-dns == 'true' }}
+      shell: bash
+      env:
+        DNS_TIMEOUT: ${{ inputs.dns-timeout }}
+        DNS_CHECK_HOST: ${{ inputs.dns-check-host }}
+      run: bash "${{ github.action_path }}/scripts/wait-for-dns.sh"
