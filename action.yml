@@ -41,12 +41,6 @@ inputs:
     description: 'Max seconds to wait for local DNS when wait-for-dns is true'
     required: false
     default: '60'
-  dns-check-host:
-    description: >-
-      Optional hostname to resolve when wait-for-dns is true. If empty, only
-      checks that the local DNS resolver answers queries.
-    required: false
-    default: ''
   github-token:
     description: >-
       Passed to the official installer as GITHUB_TOKEN (avoids API rate limits).
@@ -86,5 +80,4 @@ runs:
       shell: bash
       env:
         DNS_TIMEOUT: ${{ inputs.dns-timeout }}
-        DNS_CHECK_HOST: ${{ inputs.dns-check-host }}
       run: bash "${{ github.action_path }}/scripts/wait-for-dns.sh"

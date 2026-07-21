@@ -15,7 +15,6 @@ Inspired by [shaban00/netbird-connect](https://github.com/shaban00/netbird-conne
     setup-key: ${{ secrets.NETBIRD_SETUP_KEY }}
     management-url: ${{ secrets.NETBIRD_MANAGEMENT_URL }}
     wait-for-dns: true
-    dns-check-host: db.internal.example.com
 ```
 
 Minimal (no DNS wait):
@@ -39,7 +38,6 @@ Minimal (no DNS wait):
 | `allow-ssh` | no | `false` | Enable NetBird SSH access to the runner. |
 | `wait-for-dns` | no | `false` | Wait until the local NetBird DNS resolver is ready. |
 | `dns-timeout` | no | `60` | Max seconds to wait when `wait-for-dns` is `true`. |
-| `dns-check-host` | no | `''` | Optional hostname that must resolve successfully. |
 
 ## Wait for local DNS
 
@@ -48,12 +46,11 @@ After `netbird up`, the embedded local DNS resolver may not answer immediately. 
 ```yaml
 with:
   setup-key: ${{ secrets.NETBIRD_SETUP_KEY }}
-  wait-for-dns: true          # enable / disable
-  dns-timeout: 90             # optional
-  dns-check-host: api.corp    # optional; if omitted, only probes the resolver
+  wait-for-dns: true   # enable / disable
+  dns-timeout: 90      # optional
 ```
 
-When enabled, the action polls `/etc/resolv.conf` and queries the first nameserver (typically NetBird’s local resolver) until it responds, or until `dns-check-host` resolves.
+When enabled, the action polls `/etc/resolv.conf` and queries the first nameserver (typically NetBird’s local resolver) until it responds. To verify a specific hostname, add a follow-up step (e.g. `getent hosts db.internal`).
 
 ## NetBird side setup
 

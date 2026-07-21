@@ -4,17 +4,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      wait-for-dns:
-        description: 'Wait for local NetBird DNS'
-        required: false
-        default: true
-        type: boolean
-      dns-check-host:
-        description: 'Hostname that must resolve (optional)'
-        required: false
-        default: 'test.cloud.internal'
-        type: string
 
 jobs:
   smoke:
@@ -58,7 +47,6 @@ jobs:
           hostname: act-test-${{ github.run_id }}
           wait-for-dns: 'true'
           dns-timeout: '90'
-          dns-check-host: ${{ inputs.dns-check-host || '' }}
 
       - name: Show NetBird status
         if: always()
