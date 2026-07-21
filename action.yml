@@ -35,10 +35,22 @@ inputs:
     description: >-
       Wait until the local NetBird DNS resolver is ready before finishing.
       Enable when subsequent steps resolve private hostnames via NetBird DNS.
+      Implied when dns-hosts is non-empty.
     required: false
     default: 'false'
+  dns-hosts:
+    description: >-
+      Comma-separated hostnames or URLs that must resolve to private IPs only
+      (NetBird CGNAT 100.64/10 or RFC1918) before the action finishes. Needed
+      for split-horizon names: if public DNS wins while NetBird DNS is still
+      settling, later steps call the API from outside the mesh (e.g. 403)
+      instead of over NetBird. Implies wait-for-dns.
+    required: false
+    default: ''
   dns-timeout:
-    description: 'Max seconds to wait for local DNS when wait-for-dns is true'
+    description: >-
+      Max seconds to wait for local DNS (and dns-hosts, when set). Used when
+      wait-for-dns is true or dns-hosts is non-empty.
     required: false
     default: '60'
   github-token:
@@ -75,9 +87,10 @@ runs:
         ALLOW_SSH: ${{ inputs.allow-ssh }}
       run: bash "${{ github.action_path }}/scripts/connect.sh"
 
-    - name: Wait for local DNS
-      if: ${{ inputs.wait-for-dns == 'true' }}
+    - name: Wait for DNS
+      if: ${{ inputs.wait-for-dns == 'true' || inputs.dns-hosts != '' }}
       shell: bash
       env:
         DNS_TIMEOUT: ${{ inputs.dns-timeout }}
+        DNS_HOSTS: ${{ inputs.dns-hosts }}
       run: bash "${{ github.action_path }}/scripts/wait-for-dns.sh"

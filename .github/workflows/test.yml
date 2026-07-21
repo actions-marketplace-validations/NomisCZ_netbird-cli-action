@@ -46,6 +46,7 @@ jobs:
           management-url: ${{ secrets.NETBIRD_MANAGEMENT_URL }}
           hostname: act-test-${{ github.run_id }}
           wait-for-dns: 'true'
+          dns-hosts: ${{ vars.NETBIRD_DNS_HOSTS }}
           dns-timeout: '90'
 
       - name: Show NetBird status
