@@ -13,7 +13,7 @@ on:
       dns-check-host:
         description: 'Hostname that must resolve (optional)'
         required: false
-        default: ''
+        default: 'test.cloud.internal'
         type: string
 
 jobs:
