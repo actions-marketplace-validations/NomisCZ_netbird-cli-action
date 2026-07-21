@@ -1,4 +1,4 @@
-# NetBird Connect (GitHub Action)
+# NetBird CLI Connect
 
 A GitHub Action that joins your NetBird network as an **ephemeral peer**, so a workflow runner can reach private resources (internal services, databases, jump hosts) over an encrypted WireGuard mesh.
 

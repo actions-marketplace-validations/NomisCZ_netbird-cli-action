@@ -1,8 +1,8 @@
-name: 'NetBird Connect'
-description: 'Connect your GitHub Actions workflow to your NetBird network as an ephemeral peer'
+name: 'NetBird CLI Connect'
+description: 'Connect your workflow to your NetBird network'
 author: 'NomisCZ'
 branding:
-  icon: 'share-2'
+  icon: 'shield'
   color: 'orange'
 
 inputs:
